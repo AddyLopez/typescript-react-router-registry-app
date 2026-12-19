@@ -3,9 +3,15 @@ import SearchInput from "./SearchInput";
 
 function Header() {
   return (
-    <header>
-      <Link to="/">NPM Registry</Link>
-      <SearchInput />
+    <header className="flex items-center justify-between px-4 border-b h-14">
+      <div className="flex items-center space-x-2 text-sm">
+        <Link to="/" className="text-lg font-bold">
+          NPM Registry
+        </Link>
+      </div>
+      <div className="w-sm max-w-xl ml-4">
+        <SearchInput />
+      </div>
     </header>
   );
 }
