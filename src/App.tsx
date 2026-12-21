@@ -16,7 +16,7 @@ const router = createBrowserRouter([
       {
         path: "/search",
         element: <SearchPage />,
-        loader: ({ request }) => {
+        loader: async ({ request }) => {
           // request is not an API request. It represents info related to a user navigating to this path
           const { searchParams } = new URL(request.url); // builds URL from url property of request, using built-in URL object class in browser
           const term = searchParams.get("term"); // searchParams is the query string from URL. Could be a string or null
@@ -25,9 +25,13 @@ const router = createBrowserRouter([
             throw new Error("Search term must be provided.");
           }
 
-          console.log(term);
+          // use loader to fetch data from NPM Registry API
+          const response = await fetch(
+            `https://registry.npmjs.org/-/v1/search?text=${term}&size=20`,
+          );
+          const data = await response.json();
 
-          return ["react", "react-redux", "redux"];
+          return data.objects;
         },
       },
       {
