@@ -7,7 +7,9 @@ interface PackageListItemProps {
 
 // package is a reserved word so _package is used instead
 function PackageListItem({ _package }: PackageListItemProps) {
-  const renderedKeywords = (_package.keywords || []).map((keyword) => {
+  const uniqueKeywords = [...(new Set(_package.keywords) || [])];
+
+  const renderedKeywords = uniqueKeywords.map((keyword) => {
     return (
       <div
         key={keyword}
