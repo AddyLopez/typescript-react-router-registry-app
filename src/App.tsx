@@ -16,7 +16,8 @@ const router = createBrowserRouter([
       {
         path: "/search",
         element: <SearchPage />,
-        loader: () => {
+        loader: ({ request }) => {
+          console.log(request); // request is not an API request. It represents info related to a user navigating to this path
           return ["react", "react-redux", "redux"];
         },
       },
