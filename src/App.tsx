@@ -1,7 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Root from "./pages/Root";
 import HomePage from "./pages/HomePage";
-import SearchPage from "./pages/SearchPage";
+import SearchPage from "./pages/search/SearchPage";
+import { searchLoader } from "./pages/search/searchLoader";
 import DetailsPage from "./pages/DetailsPage";
 
 const router = createBrowserRouter([
@@ -16,15 +17,7 @@ const router = createBrowserRouter([
       {
         path: "/search",
         element: <SearchPage />,
-        loader: async ({ request }) => {
-          // request is not an API request. It represents info related to a user navigating to this path
-          const { searchParams } = new URL(request.url); // builds URL from url property of request, using built-in URL object class in browser
-          const term = searchParams.get("term"); // searchParams is the query string from URL. Could be a string or null
-
-          if (!term) {
-            throw new Error("Search term must be provided.");
-          }
-        },
+        loader: searchLoader,
       },
       {
         path: "/packages/:name",
