@@ -20,12 +20,15 @@ export async function searchPackages(term: string): Promise<PackageSummary[]> {
   const data: SearchResponse = await response.json();
 
   // reformat searchResults of type SearchResponse to conform to type PackageSummary
-  return data.objects.map((searchResult) => {
-    return {
-      name: searchResult.package.name,
-      description: searchResult.package.description,
-      version: searchResult.package.version,
-      keywords: searchResult.package.keywords,
-    };
-  });
+  // argument field destructures properties
+  return data.objects.map(
+    ({ package: { name, description, version, keywords } }) => {
+      return {
+        name,
+        description,
+        version,
+        keywords,
+      };
+    },
+  );
 }
