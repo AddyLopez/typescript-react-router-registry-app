@@ -24,14 +24,6 @@ const router = createBrowserRouter([
           if (!term) {
             throw new Error("Search term must be provided.");
           }
-
-          // use loader to fetch data from NPM Registry API
-          const response = await fetch(
-            `https://registry.npmjs.org/-/v1/search?text=${term}&size=20`,
-          );
-          const data = await response.json();
-
-          return data.objects;
         },
       },
       {
