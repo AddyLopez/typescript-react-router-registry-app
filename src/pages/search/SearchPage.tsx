@@ -10,7 +10,7 @@ function SearchPage() {
   });
   return (
     <section>
-      <h2 className="text-2xl font-bold my-6">Search Results</h2>
+      <h1 className="text-2xl font-bold my-6">Search Results</h1>
       <section className="space-y-4 mt-4">{renderedResults}</section>
     </section>
   );
